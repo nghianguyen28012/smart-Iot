@@ -1,0 +1,10 @@
+﻿firmware/secrets.h
+backend-dashboard/.env
+*.key
+*.pem
+node_modules/
+__pycache__/
+*.pyc
+.pio/
+.DS_Store
+Thumbs.db
