@@ -35,7 +35,7 @@ Hệ thống có nhiệm vụ:
 | 10 | Mạch hạ áp | Mạch giảm áp DC-DC LM2596 (12V xuống 5V) | 1 | Hạ điện áp 12V xuống 5V nuôi ESP32 và Relay |
 | 11 | Giắc nguồn | Giắc cái DC 5.5x2.1mm ra domino bắt vít | 1 | Chia dây nguồn 12V an toàn, không cần cắt dây |
 | 12 | Phụ kiện đấu nối | Bảng cắm test (Breadboard), dây cắm, domino | Theo nhu cầu | Kết nối các linh kiện với nhau |
-
+| 13 | Cảm biến khí CO2 | MQ-135 (hoặc MQ-2) | 1 | đo nông độ co2 |
 
 ## 3. Sơ đồ nối chân ESP32
 
@@ -51,7 +51,7 @@ Sử dụng bo mạch **ESP32 DevKit V1 (30 chân)** làm bộ điều khiển t
 | 6 | Relay kênh 2 (Đèn 12V) | Chân điều khiển (IN2) | GPIO 26 | Ngõ ra số (Digital Output) | Tải 12V đấu qua tiếp điểm thường mở (COM - NO) |
 | 7 | Còi cảnh báo | Chân tín hiệu (+) | GPIO 27 | Ngõ ra số (Digital Output) | Chân còn lại (-) nối về cực âm (GND) |
 | 8 | Nút nhấn chế độ | 1 chân bất kỳ của nút | GPIO 33 | Ngõ vào số (Digital Input) | Chân đối diện nối về cực âm (GND), bật trở kéo lên trong code |
-
+| 9 | Cảm biến khí CO2 | Chân tín hiệu tương tự (AO) | GPIO 35 | Tín hiệu tương tự (ADC) | Cấp nguồn 5V, nối chung GND, dùng cầu chia áp về mức tối đa 3.3V |
 
 ## 4. Nguyên tắc cấp nguồn và an toàn
 
