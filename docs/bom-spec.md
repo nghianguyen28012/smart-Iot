@@ -4,19 +4,16 @@
 **Tên dự án:** IoT Smart Rack Environmental Monitoring & Control System  
 **Nhóm:** Smart IoT  
 **Phụ trách tài liệu:** G  
-**Trạng thái:** Đề xuất thiết kế, chờ nhóm xác nhận  
+**Trạng thái:** Nhóm xác nhận  
 **Ngày cập nhật:** 15/12/2026
 
----
 
 ## 1. Mục tiêu
 
-Tài liệu mô tả danh sách linh kiện phần cứng (BOM) và sơ đồ chân GPIO dự kiến cho hệ thống Smart Rack.
+Tài liệu mô tả danh sách linh kiện phần cứng (BOM) và sơ đồ chân GPIO dự kiến cho hệ thống Smart room.
 
 Hệ thống có nhiệm vụ:
-- Giám sát nhiệt độ và độ ẩm bên trong tủ rack.
-- Phát hiện khói hoặc khí dễ cháy.
-- Phát hiện trạng thái đóng/mở cửa.
+- Giám sát nhiệt độ và độ ẩm bên trong phòng..
 - Phát hiện ánh sáng bên trong tủ.
 - Điều khiển quạt tản nhiệt và đèn chiếu sáng tự động.
 - Phát cảnh báo bằng còi khi phát hiện điều kiện bất thường.
@@ -24,49 +21,37 @@ Hệ thống có nhiệm vụ:
 
 ## 2. Danh sách linh kiện phần cứng (BOM)
 
-| STT | Linh kiện | Model dự kiến | Số lượng | Chức năng |
+| STT | Linh kiện | Mã / Loại linh kiện | Số lượng | Chức năng |
 |---|---|---|---|---|
-| 1 | Vi điều khiển | ESP32 DevKit V1 (ESP-WROOM-32) | 1 | Điều khiển trung tâm, kết nối Wi-Fi |
-| 2 | Cảm biến nhiệt độ, độ ẩm | DHT22 | 1 | Đo nhiệt độ và độ ẩm |
-| 3 | Cảm biến khói, khí dễ cháy | MQ-2 | 1 | Phát hiện khói và khí dễ cháy |
-| 4 | Công tắc từ cửa | MC-38 | 1 | Phát hiện cửa đóng/mở |
-| 5 | Cảm biến ánh sáng | LDR module hoặc BH1750 | 1 | Phát hiện ánh sáng |
-| 6 | Module Relay | Relay 2 kênh 5V có Opto | 1 | Điều khiển quạt và đèn |
-| 7 | Quạt tản nhiệt | DC 12V, 8x8cm hoặc 12x12cm | 1 | Làm mát tủ rack |
-| 8 | Đèn LED | LED 12V | 1 | Chiếu sáng bên trong tủ |
-| 9 | Còi cảnh báo | Active Buzzer 5V/3.3V | 1 | Phát âm thanh cảnh báo |
-| 10 | Nút nhấn | Push Button | 1 | Chuyển chế độ Auto/Manual |
-| 11 | Màn hình | OLED 0.96 inch SSD1306 | 1 | Hiển thị thông số (tùy chọn) |
-| 12 | Adapter | 12V - 2A | 1 | Cấp nguồn cho hệ thống |
-| 13 | Mạch hạ áp | LM2596 | 1 | Hạ áp từ 12V xuống 5V |
-| 14 | Phụ kiện | Breadboard, dây Dupont, domino | Theo nhu cầu | Kết nối linh kiện |
+| 1 | Vi điều khiển | ESP32 DevKit V1 (30 chân) | 1 | Điều khiển trung tâm và kết nối Wi-Fi |
+| 2 | Cảm biến nhiệt độ, độ ẩm | DHT11 | 1 | Đo nhiệt độ và độ ẩm môi trường |
+| 3 | Cảm biến ánh sáng | Cảm biến quang trở (LDR) hoặc BH1750 | 1 | Đo cường độ ánh sáng |
+| 4 | Mạch đóng ngắt (Relay) | Relay 2 kênh 5V có cách ly quang | 1 | Bật/tắt quạt và đèn 12V |
+| 5 | Quạt tản nhiệt | Quạt DC 12V (8x8cm hoặc 12x12cm) | 1 | Làm mát, thông gió |
+| 6 | Đèn LED | Đèn LED 12V | 1 | Chiếu sáng mô hình |
+| 7 | Còi cảnh báo | Còi chíp chủ động (Active Buzzer 3.3V/5V) | 1 | Phát âm thanh cảnh báo |
+| 8 | Nút nhấn | Nút nhấn 4 chân (Push Button) | 1 | Chuyển đổi chế độ Tự động / Thủ công |
+| 9 | Nguồn điện chính | Bộ nguồn Adapter DC 12V - 2A | 1 | Cấp nguồn cho toàn bộ hệ thống |
+| 10 | Mạch hạ áp | Mạch giảm áp DC-DC LM2596 (12V xuống 5V) | 1 | Hạ điện áp 12V xuống 5V nuôi ESP32 và Relay |
+| 11 | Giắc nguồn | Giắc cái DC 5.5x2.1mm ra domino bắt vít | 1 | Chia dây nguồn 12V an toàn, không cần cắt dây |
+| 12 | Phụ kiện đấu nối | Bảng cắm test (Breadboard), dây cắm, domino | Theo nhu cầu | Kết nối các linh kiện với nhau |
 
-**Ghi chú:** Danh sách trên là BOM dự kiến. Nhóm cần xác nhận model, số lượng và khả năng tương thích trước khi mua và lắp ráp.
 
-## 3. Sơ đồ chân GPIO ESP32 dự kiến
+## 3. Sơ đồ nối chân ESP32
 
-Sử dụng ESP32 DevKit V1 (30 chân) làm bộ điều khiển trung tâm.
+Sử dụng bo mạch **ESP32 DevKit V1 (30 chân)** làm bộ điều khiển trung tâm. Các chân nối dây được bố trí như sau:
 
-| STT | Thiết bị | Chân thiết bị | GPIO ESP32 | Giao tiếp |
-|---|---|---|---|---|
-| 1 | DHT22 | DATA | GPIO 4 | Digital |
-| 2 | MQ-2 | AO | GPIO 34 | ADC |
-| 3 | MC-38 | Signal | GPIO 27 | Digital Input |
-| 4 | LDR module | AO | GPIO 35 | ADC |
-| 5 | Relay kênh 1 | IN1 | GPIO 26 | Digital Output |
-| 6 | Relay kênh 2 | IN2 | GPIO 25 | Digital Output |
-| 7 | Active Buzzer | Signal | GPIO 18 | Digital Output |
-| 8 | Push Button | Signal | GPIO 19 | Digital Input |
-| 9 | OLED SSD1306 | SDA | GPIO 21 | I2C |
-| 10 | OLED SSD1306 | SCL | GPIO 22 | I2C |
-| 11 | BH1750 (thay LDR) | SDA | GPIO 21 | I2C |
-| 12 | BH1750 (thay LDR) | SCL | GPIO 22 | I2C |
+| STT | Thiết bị | Chân trên thiết bị | Chân trên ESP32 | Kiểu tín hiệu | Ghi chú đấu nối |
+|---|---|---|---|---|---|
+| 1 | Cảm biến DHT22 | Chân tín hiệu (DATA) | GPIO 4 | Tín hiệu số (Digital) | Cấp nguồn 3.3V và nối chung cực âm (GND) |
+| 2 | Cảm biến ánh sáng LDR | Chân tín hiệu tương tự (AO) | GPIO 34 | Tín hiệu tương tự (ADC) | Cấp nguồn 3.3V và nối chung cực âm (GND) |
+| 3 | Cảm biến ánh sáng BH1750 *(nếu dùng thay LDR)* | Chân dữ liệu (SDA) | GPIO 21 | Giao tiếp I2C | Cấp nguồn 3.3V và nối chung cực âm (GND) |
+| 4 | Cảm biến ánh sáng BH1750 *(nếu dùng thay LDR)* | Chân xung nhịp (SCL) | GPIO 22 | Giao tiếp I2C | Cấp nguồn 3.3V và nối chung cực âm (GND) |
+| 5 | Relay kênh 1 (Quạt 12V) | Chân điều khiển (IN1) | GPIO 25 | Ngõ ra số (Digital Output) | Cấp nguồn 5V cho mạch Relay, nối chung cực âm (GND) |
+| 6 | Relay kênh 2 (Đèn 12V) | Chân điều khiển (IN2) | GPIO 26 | Ngõ ra số (Digital Output) | Tải 12V đấu qua tiếp điểm thường mở (COM - NO) |
+| 7 | Còi cảnh báo | Chân tín hiệu (+) | GPIO 27 | Ngõ ra số (Digital Output) | Chân còn lại (-) nối về cực âm (GND) |
+| 8 | Nút nhấn chế độ | 1 chân bất kỳ của nút | GPIO 33 | Ngõ vào số (Digital Input) | Chân đối diện nối về cực âm (GND), bật trở kéo lên trong code |
 
-**Lưu ý:**
-- LDR và BH1750 là hai phương án thay thế, không bắt buộc sử dụng đồng thời.
-- OLED và BH1750 có thể dùng chung bus I2C nếu địa chỉ thiết bị không xung đột.
-- GPIO 34 và GPIO 35 chỉ sử dụng làm đầu vào, không xuất tín hiệu điều khiển.
-- Sơ đồ GPIO cần được kiểm tra lại theo phiên bản board ESP32 thực tế.
 
 ## 4. Nguyên tắc cấp nguồn và an toàn
 
@@ -88,9 +73,6 @@ Sử dụng ESP32 DevKit V1 (30 chân) làm bộ điều khiển trung tâm.
 7. Không sử dụng điện lưới 220V trong mô hình demo.
 
 ### 4.3. Nguyên tắc an toàn khi thử nghiệm
-
-- Không đốt vật liệu để tạo khói trong lớp học.
-- Chỉ sử dụng phương pháp mô phỏng khói an toàn được giảng viên cho phép.
 - Kiểm tra cực tính và điện áp trước khi cấp nguồn.
 - Không đấu nối hoặc tháo linh kiện khi hệ thống đang cấp điện.
 
