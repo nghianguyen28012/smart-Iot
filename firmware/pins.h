@@ -1,14 +1,13 @@
-﻿#ifndef SMART_RACK_PINS_H
+#ifndef SMART_RACK_PINS_H
 #define SMART_RACK_PINS_H
 
-// Dong bo 100% theo docs/bom-spec.md
+// Dong bo theo phan cung thuc te & docs/bom-spec.md
 #define PIN_DHT22       4   // DATA - Digital
-#define PIN_MQ2_AO      34  // AO - ADC
-#define PIN_MC38_DOOR   27  // Signal - Digital Input (INPUT_PULLUP)
-#define PIN_LDR_AO      35  // AO - ADC (dung khi cam LDR module)
+#define PIN_MQ135_AO    34  // AO - ADC (Cam bien khong khi/CO2 MQ-135)
+#define PIN_LDR_AO      35  // AO - ADC (Dung khi cam LDR module)
 
-#define PIN_RELAY_1     26  // IN1 - Digital Output (Quat)
-#define PIN_RELAY_2     25  // IN2 - Digital Output (Den)
+#define PIN_RELAY_1     26  // IN1 - Digital Output (Quat 12V)
+#define PIN_RELAY_2     25  // IN2 - Digital Output (Den 12V)
 #define PIN_BUZZER      18  // Signal - Digital Output (Active Buzzer)
 #define PIN_BUTTON      19  // Signal - Digital Input (Push Button)
 
