@@ -8,3 +8,8 @@ __pycache__/
 .pio/
 .DS_Store
 Thumbs.db
+
+.env
+*.db
+*.db-shm
+*.db-wal
