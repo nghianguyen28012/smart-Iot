@@ -1,10 +1,37 @@
-﻿firmware/secrets.h
-backend-dashboard/.env
+# WiFi va MQTT
+secrets.h
+.env
+.env.*
+!.env.example
+
+# MQTT credentials
+users.txt
 *.key
 *.pem
+
+# Node.js
 node_modules/
+dist/
+.vite/
+*.log
+
+# SQLite
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Arduino
+.pio/
+*.elf
+*.bin
+
+# Python
 __pycache__/
 *.pyc
-.pio/
+
+# He dieu hanh
 .DS_Store
 Thumbs.db
+Desktop.ini
