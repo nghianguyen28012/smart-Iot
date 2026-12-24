@@ -2,7 +2,7 @@
 
 ## Phạm vi
 
-Người dùng giám sát môi trường một phòng trên điện thoại, điều khiển đèn và quạt tại chỗ hoặc qua mạng nội bộ. Người vận hành cấu hình broker, khởi động dịch vụ và xem lịch sử. Quạt AUTO chỉ dựa vào nhiệt độ DHT11. MQ135 điều khiển cảnh báo độc lập. Chức năng mở rộng đăng ký cho ba người là SQLite và trang thống kê theo ngày/tuần. Nhóm đã được giảng viên đồng ý điều chỉnh phạm vi sang phòng thông minh.
+Người dùng giám sát môi trường một phòng trên điện thoại, điều khiển đèn và quạt tại chỗ hoặc qua mạng nội bộ. Người vận hành cấu hình broker, khởi động dịch vụ và xem lịch sử. Quạt AUTO chỉ dựa vào nhiệt độ DHT11. MQ135 điều khiển cảnh báo độc lập. SQLite lưu dữ liệu cảm biến và sự kiện để người dùng xem lại trên điện thoại. Nhóm đã được giảng viên đồng ý điều chỉnh phạm vi sang phòng thông minh.
 
 |Yêu cầu|Tiêu chí kiểm tra|Ca thử|
 |---|---|---|
@@ -15,7 +15,7 @@ Người dùng giám sát môi trường một phòng trên điện thoại, đi
 |NFR03 Khả năng quan sát|Dữ liệu khoảng 2 giây, nhận biết lỗi đọc|02,15|
 |NFR04 Triển khai|Khởi động một laptop, giao diện trên điện thoại|01,18|
 
-|FR05 Thống kê|Đối chiếu tổng hợp theo ngày và tuần với dữ liệu nguồn|19|
+|FR05 Biểu đồ và sự kiện|Hiển thị tối đa 100 mẫu nhiệt độ, độ ẩm gần nhất và 20 sự kiện mới nhất|19|
 
 ## Quy trình
 

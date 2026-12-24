@@ -24,6 +24,6 @@ Quạt ở chế độ AUTO chỉ phụ thuộc nhiệt độ. Tín hiệu MQ135
 - [Phương pháp kiểm thử](docs/kiem-thu.md) · [19 ca kiểm thử](docs/ket-qua.csv) · [Phiếu đo độ trễ](docs/do-tre.csv)
 - [Nhật ký sử dụng AI](docs/AI_log.md)
 
-## Phạm vi bản cập nhật
+## Biểu đồ và lịch sử gần đây
 
-Bản cập nhật này cung cấp tài liệu và cấu hình mẫu. Để tái hiện bản demo cần có mã nguồn ESP32 V4, backend, frontend, cấu hình broker và script khởi động. Chức năng mở rộng đã đăng ký gồm lưu SQLite và thống kê theo ngày, tuần. Ca TC19 dùng để kiểm chứng phần thống kê.
+ESP32 gửi trạng thái khoảng 2 giây một lần và khi có thay đổi. Backend lưu mẫu cảm biến vào SQLite khoảng 30 giây một lần khi nhận dữ liệu. Dashboard lấy tối đa 100 mẫu gần nhất cho biểu đồ nhiệt độ và độ ẩm, cùng 20 sự kiện mới nhất. Giao diện làm mới lịch sử định kỳ mỗi 15 giây.

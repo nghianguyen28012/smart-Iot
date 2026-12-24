@@ -17,4 +17,4 @@ TC15,G,Dùng dữ liệu thử DHT null rồi hợp lệ,"Không hiển thị 0 
 TC16,K,Thử tài khoản MQTT thử nghiệm sai mật khẩu,Từ chối kết nối,,,,
 TC17,K,Ghi thời điểm sự kiện rồi khởi động lại backend,Tra được sự kiện trước đó,,,,
 TC18,G,Tắt laptop thứ hai và chạy lại bộ demo,Điện thoại điều khiển được qua một laptop,,,,
-TC19,G và K,"Chọn một ngày và một tuần có dữ liệu, đối chiếu SQLite","Đúng khoảng thời gian và số liệu tổng hợp, xử lý ngày trống",,,,
+TC19,G và K,"Mở biểu đồ trên điện thoại, đổi chế độ và chờ 2 lần lưu mẫu khi thiết bị online. Đối chiếu lịch sử với API history và events.","Hai đường nhiệt độ, độ ẩm khớp các mẫu hợp lệ. Có sự kiện đổi chế độ. Tối đa 100 mẫu và 20 sự kiện gần nhất.",,,,
