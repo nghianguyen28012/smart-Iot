@@ -1,0 +1,379 @@
+[
+  {
+    "name": "AUTO",
+    "accept": true,
+    "payload": {
+      "v": 1,
+      "deviceId": "ESP32_01",
+      "temperature": 22.1,
+      "humidity": 59.6,
+      "ldr": 1593,
+      "dark": true,
+      "mq135": null,
+      "mq135Valid": false,
+      "fan": false,
+      "led": true,
+      "mode": "AUTO",
+      "uptime": 292,
+      "airStatus": "HIGH",
+      "airSensorMode": "DIGITAL",
+      "airAlert": false
+    }
+  },
+  {
+    "name": "Boot",
+    "accept": true,
+    "payload": {
+      "v": 1,
+      "deviceId": "ESP32_01",
+      "temperature": null,
+      "humidity": null,
+      "ldr": 1593,
+      "dark": true,
+      "mq135": null,
+      "mq135Valid": false,
+      "fan": false,
+      "led": true,
+      "mode": "AUTO",
+      "uptime": 0,
+      "airStatus": "HIGH",
+      "airSensorMode": "DIGITAL",
+      "airAlert": false
+    }
+  },
+  {
+    "name": "Manual dark LED off",
+    "accept": true,
+    "payload": {
+      "v": 1,
+      "deviceId": "ESP32_01",
+      "temperature": 22.1,
+      "humidity": 59.6,
+      "ldr": 1593,
+      "dark": true,
+      "mq135": null,
+      "mq135Valid": false,
+      "fan": true,
+      "led": false,
+      "mode": "MANUAL",
+      "uptime": 292,
+      "airStatus": "HIGH",
+      "airSensorMode": "DIGITAL",
+      "airAlert": false
+    }
+  },
+  {
+    "name": "Fan on",
+    "accept": true,
+    "payload": {
+      "v": 1,
+      "deviceId": "ESP32_01",
+      "temperature": 25,
+      "humidity": 59.6,
+      "ldr": 1593,
+      "dark": true,
+      "mq135": null,
+      "mq135Valid": false,
+      "fan": true,
+      "led": true,
+      "mode": "AUTO",
+      "uptime": 292,
+      "airStatus": "HIGH",
+      "airSensorMode": "DIGITAL",
+      "airAlert": false
+    }
+  },
+  {
+    "name": "Bright",
+    "accept": true,
+    "payload": {
+      "v": 1,
+      "deviceId": "ESP32_01",
+      "temperature": 22.1,
+      "humidity": 59.6,
+      "ldr": 300,
+      "dark": false,
+      "mq135": null,
+      "mq135Valid": false,
+      "fan": false,
+      "led": false,
+      "mode": "AUTO",
+      "uptime": 292,
+      "airStatus": "HIGH",
+      "airSensorMode": "DIGITAL",
+      "airAlert": false
+    }
+  },
+  {
+    "name": "Low edge",
+    "accept": true,
+    "payload": {
+      "v": 1,
+      "deviceId": "ESP32_01",
+      "temperature": 22.1,
+      "humidity": 59.6,
+      "ldr": 0,
+      "dark": false,
+      "mq135": null,
+      "mq135Valid": false,
+      "fan": false,
+      "led": false,
+      "mode": "AUTO",
+      "uptime": 292,
+      "airStatus": "HIGH",
+      "airSensorMode": "DIGITAL",
+      "airAlert": false
+    }
+  },
+  {
+    "name": "Wrong version",
+    "accept": false,
+    "payload": {
+      "v": 3,
+      "deviceId": "ESP32_01",
+      "temperature": 22.1,
+      "humidity": 59.6,
+      "ldr": 1593,
+      "dark": true,
+      "mq135": null,
+      "mq135Valid": false,
+      "fan": false,
+      "led": true,
+      "mode": "AUTO",
+      "uptime": 292,
+      "airStatus": "HIGH",
+      "airSensorMode": "DIGITAL",
+      "airAlert": false
+    }
+  },
+  {
+    "name": "Wrong id",
+    "accept": false,
+    "payload": {
+      "v": 1,
+      "deviceId": "esp32_01",
+      "temperature": 22.1,
+      "humidity": 59.6,
+      "ldr": 1593,
+      "dark": true,
+      "mq135": null,
+      "mq135Valid": false,
+      "fan": false,
+      "led": true,
+      "mode": "AUTO",
+      "uptime": 292,
+      "airStatus": "HIGH",
+      "airSensorMode": "DIGITAL",
+      "airAlert": false
+    }
+  },
+  {
+    "name": "String boolean",
+    "accept": false,
+    "payload": {
+      "v": 1,
+      "deviceId": "ESP32_01",
+      "temperature": 22.1,
+      "humidity": 59.6,
+      "ldr": 1593,
+      "dark": true,
+      "mq135": null,
+      "mq135Valid": false,
+      "fan": "false",
+      "led": true,
+      "mode": "AUTO",
+      "uptime": 292,
+      "airStatus": "HIGH",
+      "airSensorMode": "DIGITAL",
+      "airAlert": false
+    }
+  },
+  {
+    "name": "Gas mismatch",
+    "accept": false,
+    "payload": {
+      "v": 1,
+      "deviceId": "ESP32_01",
+      "temperature": 22.1,
+      "humidity": 59.6,
+      "ldr": 1593,
+      "dark": true,
+      "mq135": 0,
+      "mq135Valid": false,
+      "fan": false,
+      "led": true,
+      "mode": "AUTO",
+      "uptime": 292,
+      "airStatus": "HIGH",
+      "airSensorMode": "DIGITAL",
+      "airAlert": false
+    }
+  },
+  {
+    "name": "Bad ADC",
+    "accept": false,
+    "payload": {
+      "v": 1,
+      "deviceId": "ESP32_01",
+      "temperature": 22.1,
+      "humidity": 59.6,
+      "ldr": 4096,
+      "dark": true,
+      "mq135": null,
+      "mq135Valid": false,
+      "fan": false,
+      "led": true,
+      "mode": "AUTO",
+      "uptime": 292,
+      "airStatus": "HIGH",
+      "airSensorMode": "DIGITAL",
+      "airAlert": false
+    }
+  },
+  {
+    "name": "Wrong mode",
+    "accept": false,
+    "payload": {
+      "v": 1,
+      "deviceId": "ESP32_01",
+      "temperature": 22.1,
+      "humidity": 59.6,
+      "ldr": 1593,
+      "dark": true,
+      "mq135": null,
+      "mq135Valid": false,
+      "fan": false,
+      "led": true,
+      "mode": "auto",
+      "uptime": 292,
+      "airStatus": "HIGH",
+      "airSensorMode": "DIGITAL",
+      "airAlert": false
+    }
+  },
+  {
+    "name": "Missing led",
+    "accept": false,
+    "payload": {
+      "v": 1,
+      "deviceId": "ESP32_01",
+      "temperature": 22.1,
+      "humidity": 59.6,
+      "ldr": 1593,
+      "dark": true,
+      "mq135": null,
+      "mq135Valid": false,
+      "fan": false,
+      "mode": "AUTO",
+      "uptime": 292,
+      "airStatus": "HIGH",
+      "airSensorMode": "DIGITAL",
+      "airAlert": false
+    }
+  },
+  {
+    "name": "HIGH",
+    "payload": {
+      "v": 1,
+      "deviceId": "ESP32_01",
+      "temperature": 24.0,
+      "humidity": 60.0,
+      "ldr": 900,
+      "dark": true,
+      "mq135": null,
+      "mq135Valid": false,
+      "airSensorMode": "DIGITAL",
+      "airAlert": false,
+      "airStatus": "HIGH",
+      "fan": false,
+      "led": true,
+      "mode": "AUTO",
+      "uptime": 0
+    },
+    "accept": true
+  },
+  {
+    "name": "PENDING",
+    "payload": {
+      "v": 1,
+      "deviceId": "ESP32_01",
+      "temperature": 24.0,
+      "humidity": 60.0,
+      "ldr": 900,
+      "dark": true,
+      "mq135": null,
+      "mq135Valid": false,
+      "airSensorMode": "DIGITAL",
+      "airAlert": false,
+      "airStatus": "PENDING",
+      "fan": false,
+      "led": true,
+      "mode": "AUTO",
+      "uptime": 5
+    },
+    "accept": true
+  },
+  {
+    "name": "ALERT",
+    "payload": {
+      "v": 1,
+      "deviceId": "ESP32_01",
+      "temperature": 24.0,
+      "humidity": 60.0,
+      "ldr": 900,
+      "dark": true,
+      "mq135": null,
+      "mq135Valid": false,
+      "airSensorMode": "DIGITAL",
+      "airAlert": true,
+      "airStatus": "ALERT",
+      "fan": false,
+      "led": true,
+      "mode": "AUTO",
+      "uptime": 10
+    },
+    "accept": true
+  },
+  {
+    "name": "UNKNOWN",
+    "payload": {
+      "v": 1,
+      "deviceId": "ESP32_01",
+      "temperature": 24.0,
+      "humidity": 60.0,
+      "ldr": 900,
+      "dark": true,
+      "mq135": null,
+      "mq135Valid": false,
+      "airSensorMode": "DIGITAL",
+      "airAlert": false,
+      "airStatus": "UNKNOWN",
+      "fan": true,
+      "led": true,
+      "mode": "MANUAL",
+      "uptime": 16
+    },
+    "accept": true
+  },
+  {
+    "name": "invalid alert",
+    "payload": {
+      "v": 1,
+      "deviceId": "ESP32_01",
+      "temperature": 24.0,
+      "humidity": 60.0,
+      "ldr": 900,
+      "dark": true,
+      "mq135": null,
+      "mq135Valid": false,
+      "airSensorMode": "DIGITAL",
+      "airAlert": true,
+      "airStatus": "HIGH",
+      "fan": false,
+      "led": true,
+      "mode": "AUTO",
+      "uptime": 0
+    },
+    "accept": false
+  }
+]
