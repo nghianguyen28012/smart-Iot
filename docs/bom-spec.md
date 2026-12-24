@@ -9,7 +9,7 @@
 |LDR rời|1|34 • ADC tại nút chia áp|
 |MQ135|1|35 • D0 qua chia áp, đọc để phân loại hai mức|
 |Relay 5V một kênh|2|25 điều khiển đèn, 26 điều khiển quạt|
-|Đèn LED 12V|1|Chiếu sáng|
+|Đèn LED 5V|1|Chiếu sáng|
 |Quạt DC 12V|1|Thông gió|
 |Buzzer|1|23 • âm báo|
 |Nút nhấn|1|27 • INPUT_PULLUP, nhấn mức thấp|
@@ -31,6 +31,4 @@ Vòng xử lý tại chỗ đảm nhiệm nút, còi, cảm biến và relay. T�
 
 Hệ thống khởi tạo tối khi ADC ≥650. Nút chống dội 50 ms, cửa sổ nhấn đôi 400 ms, giữ 3 giây đổi chế độ. MANUAL nhấn đơn đảo đèn, nhấn đôi đảo quạt. AUTO nhấn đơn phản hồi bằng còi. MQ135 cảnh báo độc lập, không điều khiển quạt. D0 không cung cấp CO₂ ppm hoặc AQI. Kiểm tra ngưỡng bằng biến trở chỉ xác minh logic.
 
-## Hồ sơ N cần đính kèm
 
-Sơ đồ nguyên lý ghi đường nguồn, GND, hai mạch chia áp, đầu vào relay và tiếp điểm tải. Chụp ảnh toàn mô hình, ảnh GPIO và ghi phiên bản firmware đã nạp. Xác nhận hành vi khi cảm biến lỗi và khả năng phục hồi sau khi có dữ liệu hợp lệ.
