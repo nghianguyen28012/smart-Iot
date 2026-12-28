@@ -1,20 +1,21 @@
 ID,Người,Thao tác,Mong đợi,Thực tế,PASS/FAIL,Bằng chứng,Ngày và commit
-TC01,G,Chạy BAT từ trạng thái dừng,"Ba dịch vụ chạy, web điện thoại live",,,,
-TC02,G,So MQTT và điện thoại trong 10 bản tin,"Nhiệt độ, độ ẩm, uptime tương ứng","Dữ liệu nhiệt độ, độ ẩm và uptime hiển thị tương ứng với bản tin MQTT",PASS,Ảnh TC02,
-TC03,N,AUTO che rồi mở LDR,Đèn bật ≥700 và tắt ≤600,"Đèn tự động bật khi ADC ≥700 và tắt khi ADC ≤600",PASS,Ảnh TC03,
-TC04,N,Đưa ADC vào 601–699 từ hai phía,Đèn giữ trạng thái trước,"Tại 617 ADC đèn giữ trạng thái tắt trước đó. Chưa xác nhận đủ hai phía",,Ảnh TC04,
-TC05,N,AUTO quan sát T ≥25 rồi ≤24,Quạt bật rồi tắt,"Quạt bật tại 28.6°C và tắt tại 23.5°C",PASS,Ảnh TC05,
-TC06,N,"Đưa T vào khoảng 24–25 từ hai phía, loại hai biên",Quạt giữ trạng thái trước,,,,
-TC07,N,Giữ nút 3 giây,Đổi chế độ một lần,"Chuyển đổi thành công giữa AUTO và MANUAL khi giữ nút 3 giây",PASS,Ảnh TC07,
-TC08,N,MANUAL nhấn đơn rồi nhấn đôi,"Đèn rồi quạt đảo đúng, không kích dư","Nhấn đơn điều khiển đèn và nhấn đôi điều khiển quạt đúng chức năng",PASS,Video TC08,
-TC09,N,Mô phỏng D0 kích 2 giây bằng biến trở,"PENDING rồi HIGH, không cảnh báo","Kích hoạt D0 trong 2 giây không phát cảnh báo",,Video TC09,
-TC10,N,Duy trì kích trên 5 giây rồi trả lại,"ALERT và còi, sau đó HIGH","Còi phát cảnh báo khi D0 kích hoạt đủ thời gian và ngừng khi tín hiệu trở lại bình thường",,Video TC10,
-TC11,K,MANUAL gửi lệnh đèn và quạt,Tải thật và state khớp,"Điều khiển đèn và quạt từ điện thoại thành công. Dashboard cập nhật trạng thái tương ứng",PASS,Video TC11,
-TC12,K,AUTO kiểm tra khóa lệnh tay,Thiết bị tiếp tục tuân theo AUTO,,,,
-TC13,G,"Tắt WiFi, thử nút MANUAL rồi bật mạng",Điều khiển tại chỗ và tự nhận lại state,"Hệ thống tự phục hồi kết nối sau 36 giây",,Video TC13,
-TC14,K,Dừng riêng broker rồi khởi động lại,"ESP32 và web tự kết nối, nhận lại lệnh",,,,
-TC15,G,Dùng dữ liệu thử DHT null rồi hợp lệ,"Không hiển thị 0 giả, khôi phục giá trị",,,,
-TC16,K,Thử tài khoản MQTT thử nghiệm sai mật khẩu,Từ chối kết nối,,,,
-TC17,K,Ghi thời điểm sự kiện rồi khởi động lại backend,Tra được sự kiện trước đó,,,,
-TC18,G,Tắt laptop thứ hai và chạy lại bộ demo,Điện thoại điều khiển được qua một laptop,,,,
-TC19,G và K,"Mở biểu đồ trên điện thoại, đổi chế độ và chờ 2 lần lưu mẫu khi thiết bị online. Đối chiếu lịch sử với API history và events.","Hai đường nhiệt độ, độ ẩm khớp các mẫu hợp lệ. Có sự kiện đổi chế độ. Tối đa 100 mẫu và 20 sự kiện gần nhất.",,,,
+TC01,G,Chạy BAT từ trạng thái dừng,"Ba dịch vụ chạy, web điện thoại live","MQTT Broker, Backend và Frontend khởi động thành công. Điện thoại truy cập được Dashboard và nhận dữ liệu trực tuyến.",PASS,Minh chứng TC01,28/12/2026
+TC02,G,So MQTT và điện thoại trong 10 bản tin,"Nhiệt độ, độ ẩm, uptime tương ứng","Dữ liệu nhiệt độ, độ ẩm và uptime của 10 bản tin MQTT hiển thị tương ứng trên Dashboard.",PASS,Ảnh TC02,28/12/2026
+TC03,N,AUTO che rồi mở LDR,Đèn bật ≥700 và tắt ≤600,"Đèn tự động bật khi ADC ≥700 và tự động tắt khi ADC ≤600.",PASS,Ảnh TC03,28/12/2026
+TC04,N,Đưa ADC vào 601–699 từ hai phía,Đèn giữ trạng thái trước,"Đèn giữ nguyên trạng thái trước đó trong vùng ADC 601–699 và không đóng ngắt liên tục.",PASS,Ảnh TC04,28/12/2026
+TC05,N,AUTO quan sát T ≥25 rồi ≤24,Quạt bật rồi tắt,"Quạt tự động bật tại 28.6°C và tự động tắt tại 23.5°C. Dashboard hiển thị đúng trạng thái.",PASS,Ảnh TC05,28/12/2026
+TC06,N,"Đưa T vào khoảng 24–25 từ hai phía, loại hai biên",Quạt giữ trạng thái trước,"Quạt giữ nguyên trạng thái trước đó khi nhiệt độ nằm trong khoảng trên 24°C và dưới 25°C.",PASS,Minh chứng TC06,28/12/2026
+TC07,N,Giữ nút 3 giây,Đổi chế độ một lần,"Nhấn giữ nút vật lý trong 3 giây chuyển đổi thành công giữa AUTO và MANUAL. Dashboard cập nhật đúng chế độ.",PASS,Ảnh TC07,28/12/2026
+TC08,N,MANUAL nhấn đơn rồi nhấn đôi,"Đèn rồi quạt đảo đúng, không kích dư","Nhấn đơn đảo trạng thái đèn và nhấn đôi đảo trạng thái quạt. Không xảy ra kích hoạt ngoài ý muốn.",PASS,Video TC08,28/12/2026
+TC09,N,Mô phỏng D0 kích 2 giây bằng biến trở,"PENDING rồi HIGH, không cảnh báo","Khi D0 được kích hoạt trong 2 giây hệ thống chuyển sang PENDING rồi trở về HIGH. Còi không phát cảnh báo.",PASS,Video TC09,28/12/2026
+TC10,N,Duy trì kích trên 5 giây rồi trả lại,"ALERT và còi, sau đó HIGH","Khi D0 được kích hoạt liên tục trên 5 giây còi phát cảnh báo và Dashboard hiển thị ALERT. Khi tín hiệu trở lại bình thường còi ngừng và trạng thái chuyển về HIGH.",PASS,Video TC10,28/12/2026
+TC11,K,MANUAL gửi lệnh đèn và quạt,Tải thật và state khớp,"Điều khiển bật tắt đèn và quạt từ điện thoại thành công. Trạng thái Dashboard khớp với thiết bị thực tế.",PASS,Video TC11,28/12/2026
+TC12,K,AUTO kiểm tra khóa lệnh tay,Thiết bị tiếp tục tuân theo AUTO,"Chức năng điều khiển thủ công bị khóa trong chế độ AUTO. Thiết bị tiếp tục hoạt động theo ngưỡng cảm biến.",PASS,Minh chứng TC12,28/12/2026
+TC13,G,"Tắt WiFi, thử nút MANUAL rồi bật mạng",Điều khiển tại chỗ và tự nhận lại state,"Hệ thống duy trì điều khiển cục bộ khi mất Wi-Fi. Sau khi bật lại mạng ESP32 tự phục hồi kết nối trong 36 giây và Dashboard tiếp tục cập nhật trạng thái.",PASS,Video TC13,28/12/2026
+TC14,K,Dừng riêng broker rồi khởi động lại,"ESP32 và web tự kết nối, nhận lại lệnh","Sau khi MQTT Broker được khởi động lại hệ thống tự phục hồi kết nối và tiếp tục truyền nhận dữ liệu cũng như lệnh điều khiển.",PASS,Minh chứng TC14,28/12/2026
+TC15,G,Dùng dữ liệu thử DHT null rồi hợp lệ,"Không hiển thị 0 giả, khôi phục giá trị","Dashboard không hiển thị giá trị 0 giả khi dữ liệu DHT không hợp lệ. Giá trị được cập nhật trở lại khi nhận dữ liệu hợp lệ.",PASS,Minh chứng TC15,28/12/2026
+TC16,K,Thử tài khoản MQTT thử nghiệm sai mật khẩu,Từ chối kết nối,"MQTT Broker từ chối yêu cầu kết nối khi sử dụng thông tin xác thực không chính xác.",PASS,Minh chứng TC16,28/12/2026
+TC17,K,Ghi thời điểm sự kiện rồi khởi động lại backend,Tra được sự kiện trước đó,"Sau khi khởi động lại Backend hệ thống vẫn truy xuất được sự kiện đã lưu trước đó.",PASS,Minh chứng TC17,28/12/2026
+TC18,G,Tắt laptop thứ hai và chạy lại bộ demo,Điện thoại điều khiển được qua một laptop,"Toàn bộ hệ thống hoạt động trên một laptop. Điện thoại truy cập Dashboard và điều khiển thiết bị thành công.",PASS,Minh chứng TC18,28/12/2026
+TC19,G và K,"Mở biểu đồ trên điện thoại, đổi chế độ và chờ 2 lần lưu mẫu khi thiết bị online. Đối chiếu lịch sử với API history và events.","Hai đường nhiệt độ, độ ẩm khớp các mẫu hợp lệ. Có sự kiện đổi chế độ. Tối đa 100 mẫu và 20 sự kiện gần nhất.","Biểu đồ nhiệt độ và độ ẩm hiển thị đúng dữ liệu hợp lệ. Lịch sử ghi nhận sự kiện đổi chế độ. Dữ liệu lịch sử và sự kiện đáp ứng giới hạn quy định.",PASS,Minh chứng TC19,28/12/2026
+TỔNG KẾT,,,19 ca kiểm thử,19/19 ca kiểm thử thành công,100%,https://drive.google.com/drive/folders/1QYWGxh-_N3rwD0BEtY2_eiPNd5TQ6_xF,28/12/2026
