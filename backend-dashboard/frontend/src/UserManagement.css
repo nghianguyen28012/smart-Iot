@@ -1,0 +1,43 @@
+/* Dùng cùng tông màu với trang đăng nhập ClassMonitor. */
+.cm-nav-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.cm-nav-actions button { white-space:nowrap; }
+.cm-nav-active { background:#1755a1 !important; color:#fff !important; border-color:#1755a1 !important; }
+.cm-role-pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:700; background:#dbeafe; color:#1d4ed8; }
+.cm-users { color:#18283b; text-align:left; background:#f5f8fc; border:1px solid #dbe4ec; border-radius:14px; padding:20px; color-scheme:light; }
+.cm-section-header,.cm-list-header { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.cm-section-header h2 { margin:0 0 4px; color:#18283b; font-size:23px; font-weight:750; letter-spacing:-.5px; }
+.cm-section-header p,.cm-help { color:#51677e; font-size:13px; line-height:1.5; margin:0; }
+.cm-list-header { margin:22px 0 12px; font-size:14px; }
+.cm-users button { font:inherit; font-size:13px; font-weight:650; min-height:36px; border-radius:8px; padding:9px 13px; cursor:pointer; }
+.cm-primary { background:#1755a1; color:#fff; border:1px solid #1755a1; }
+.cm-secondary { background:#fff; color:#1755a1; border:1px solid #c3d2e3; }
+.cm-users button:disabled { opacity:.55; cursor:not-allowed; }
+.cm-users button:focus-visible,.cm-users input:focus-visible,.cm-users select:focus-visible { outline:3px solid #75aff3; outline-offset:2px; }
+.cm-create-card,.cm-user-card { background:white; border:1px solid #dbe4ec; border-radius:12px; padding:18px; box-sizing:border-box; min-width:0; }
+.cm-create-card { margin-top:20px; }
+.cm-create-card h3 { font-size:17px; font-weight:700; margin:0 0 14px; }
+.cm-user-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:16px; }
+.cm-user-heading { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+.cm-user-avatar { display:grid; place-items:center; flex:0 0 38px; height:38px; border-radius:10px; color:#1755a1; background:#e5effc; font-size:16px; font-weight:750; }
+.cm-user-identity { display:grid; gap:2px; min-width:0; flex:1 1 120px; }
+.cm-user-identity strong { font-size:14px; overflow-wrap:anywhere; }
+.cm-user-identity span { font-size:12px; color:#526b85; }
+.cm-status { border-radius:999px; padding:3px 8px; font-size:11px; font-weight:700; white-space:nowrap; }
+.cm-status.active { color:#166534; background:#dcfce7; }
+.cm-status.locked { color:#b91c1c; background:#fee2e2; }
+.cm-field-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.cm-field-grid label { display:grid; gap:5px; font-size:13px; color:#29425e; font-weight:650; min-width:0; }
+.cm-field-grid input,.cm-field-grid select { width:100%; min-width:0; box-sizing:border-box; font:inherit; font-size:16px; color:#18283b; background:#fff; border:1px solid #b8c9d8; border-radius:8px; min-height:42px; padding:9px; }
+.cm-field-grid select:disabled { background:#eef2f6; }
+.cm-check { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; margin:14px 0 8px; }
+.cm-check input { width:17px; height:17px; accent-color:#1755a1; }
+.cm-row-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; margin-top:14px; }
+.cm-error,.cm-success { margin:10px 0; padding:10px 12px; border-radius:8px; font-size:13px; overflow-wrap:anywhere; }
+.cm-error { background:#fef2f2; color:#991b1b; }
+.cm-success { background:#dcfce7; color:#166534; }
+@media(max-width:740px) { .cm-user-list { grid-template-columns:1fr; } }
+@media(max-width:480px) {
+  .cm-users { padding:12px; }
+  .cm-user-card,.cm-create-card { padding:14px; }
+  .cm-field-grid { grid-template-columns:1fr; }
+}

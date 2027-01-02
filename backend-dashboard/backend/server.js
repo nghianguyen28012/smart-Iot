@@ -6,13 +6,32 @@ const crypto = require('crypto');
 const { Server } = require('socket.io');
 const mqtt = require('mqtt');
 const { valid } = require('./check.cjs');
+const { splitPresence, presenceEvents } = require('./presence-state.cjs');
 const db = require('./db');
+const auth = require('./auth');
+const { createMailer } = require('./mail-service');
+const { createAlertMonitor } = require('./email-alerts');
 
 // 1. Đọc cấu hình từ file .env
 const PORT = Number(process.env.PORT || 3001);
 const DEVICE_ID = process.env.DEVICE_ID || 'ESP32_01';
 const DATA_SOURCE = process.env.DATA_SOURCE || 'mock'; // 'mock' hoặc 'live'
 const IS_MOCK = DATA_SOURCE === 'mock';
+
+// Mail chỉ gửi cảnh báo thật ở LIVE; dữ liệu MOCK không gửi thư tự động.
+const mailer = createMailer();
+const alertMonitor = createAlertMonitor({
+  db: db.db,
+  listRecipients: auth.listAlertRecipients,
+  send: mailer.send,
+  enabled: mailer.ready && !IS_MOCK,
+  log(deviceId, type, detail) {
+    console.log('[EMAIL]', type, detail);
+    db.logEvent(deviceId, type, detail);
+  },
+});
+console.log('[EMAIL]', IS_MOCK ? 'MOCK: không tự gửi cảnh báo.' : mailer.reason);
+
 
 const TOPIC_STATE = `smartHome/${DEVICE_ID}/state`;
 const TOPIC_STATUS = `smartHome/${DEVICE_ID}/status`;
@@ -22,11 +41,74 @@ const ALLOWED_COMMANDS = ['AUTO', 'MANUAL', 'LED_ON', 'LED_OFF', 'FAN_ON', 'FAN_
 // 2. Khởi tạo Express + HTTP Server + Socket.IO
 const app = express();
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '16kb' }));
 
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: { origin: '*', methods: ['GET', 'POST'] }
+});
+
+// Xác thực REST API và kết nối Socket.IO. Không thay đổi giao thức MQTT.
+app.use('/api', (_req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store');
+  next();
+});
+app.post('/api/auth/login', auth.loginLimit, async (req, res) => {
+  try {
+    const result = await auth.login(req.body?.email, req.body?.password);
+    if (!result) return res.status(401).json({ error: 'Email hoặc mật khẩu không đúng, hoặc tài khoản đã bị khóa.' });
+    res.json(result);
+  } catch (error) {
+    console.error('[AUTH] Login error:', error.message);
+    res.status(500).json({ error: 'Không thể đăng nhập. Hãy thử lại.' });
+  }
+});
+app.use('/api', auth.requireAuth);
+app.get('/api/auth/me', (req, res) => {
+  res.json({ user: req.user, expiresAt: req.session.expiresAt });
+});
+app.post('/api/auth/logout', (req, res) => {
+  auth.revokeSession(req.session.tokenHash);
+  io.in('session:' + req.session.tokenHash).disconnectSockets(true);
+  res.json({ ok: true });
+});
+// Quản trị tài khoản: yêu cầu phiên hợp lệ VÀ quyền Admin trên Backend.
+app.use('/api/admin', auth.requireAdmin);
+function adminError(res, error) {
+  if (error instanceof auth.AuthError) return res.status(error.status).json({ error: error.message });
+  console.error('[ADMIN]', error.message);
+  return res.status(500).json({ error: 'Không thể thực hiện thao tác. Hãy thử lại.' });
+}
+app.get('/api/admin/users', (_req, res) => res.json(auth.listUsers()));
+app.get('/api/admin/email/status', (_req, res) => res.json({
+  configured: mailer.ready,
+  automaticEnabled: mailer.ready && !IS_MOCK,
+  isMock: IS_MOCK,
+  reason: mailer.reason,
+  recipientCount: auth.listAlertRecipients().length,
+  reminderMinutes: 5,
+}));
+
+app.post('/api/admin/users', async (req, res) => {
+  try {
+    const { email, password, role, alertsEnabled } = req.body || {};
+    const user = await auth.createUser(req.user.id, email, password, role, alertsEnabled);
+    res.status(201).json({ user });
+  } catch (error) { adminError(res, error); }
+});
+app.patch('/api/admin/users/:id', (req, res) => {
+  try {
+    const result = auth.updateUser(req.user.id, Number(req.params.id), req.body);
+    if (result.revoke) io.in('user:' + result.user.id).disconnectSockets(true);
+    res.json({ user: result.user });
+  } catch (error) { adminError(res, error); }
+});
+
+io.use((socket, next) => {
+  const session = auth.getSession(socket.handshake.auth?.token);
+  if (!session) return next(new Error('UNAUTHORIZED'));
+  socket.data.session = session;
+  next();
 });
 
 // 3. Biến lưu trạng thái hiện tại trong RAM
@@ -53,7 +135,7 @@ function clearPendingCommand(result, message) {
 }
 
 // 4. Hàm trung tâm xử lý mọi bản tin state đi vào (dù là Mock hay MQTT thật)
-function handleIncomingState(payload) {
+function handleIncomingState(payload, retained = false) {
 console.log('[STATE RAW]', payload.airSensorMode, payload.airStatus, payload.airAlert);
   // Kiểm tra đúng 15 trường V4 bằng hàm valid() trong check.cjs
   if (!valid(payload)) {
@@ -61,11 +143,13 @@ console.log('[STATE RAW]', payload.airSensorMode, payload.airStatus, payload.air
     return;
   }
 
+  const { legacy, state, invalidExtension } = splitPresence(payload);
+  if (invalidExtension) console.warn('[PIR] Bỏ qua trường V6 không hợp lệ; vẫn xử lý MQ135 và trạng thái V5.');
   const nowMs = Date.now();
   const nowIso = new Date(nowMs).toISOString();
   const prevState = currentState;
 
-  currentState = payload;
+  currentState = state;
   receivedAt = nowIso;
   lastValidMs = nowMs;
 
@@ -95,10 +179,20 @@ if (prevState) {
 }
   
 
-  // Lưu 1 mẫu vào SQLite mỗi 30 giây
+  // Nhật ký các chuyển trạng thái PIR; không lưu mỗi giây đếm ngược.
+  try {
+    for (const [type, detail] of presenceEvents(prevState, state)) {
+      db.logEvent(DEVICE_ID, type, detail, nowIso);
+    }
+  } catch (error) {
+    // A history write issue must not suppress MQTT state or gas-alert delivery.
+    console.warn('[PIR EVENT]', error.message);
+  }
+
+  // Lưu 1 mẫu vào SQLite mỗi 30 giây (giữ hợp đồng DB V5)
   if (nowMs - lastSavedMs >= 30000) {
     lastSavedMs = nowMs;
-    db.saveReading(payload, nowIso);
+    db.saveReading(legacy, nowIso);
   }
 
   // So khớp để xác nhận lệnh đang chờ (nếu có)
@@ -123,6 +217,15 @@ if (prevState) {
     }
   }
 
+  // Không chặn luồng MQTT: gửi email độc lập sau khi đã xác thực trạng thái.
+  // D0 của MQ135 dùng airStatus/airAlert, không dựa trên mq135Valid (analog).
+  try {
+    // Bỏ qua retained state khi vừa subscribe: không gửi email dựa vào dữ liệu cũ.
+    if (!retained) alertMonitor.observe(legacy, nowMs).catch(error => console.error('[EMAIL] Lỗi xử lý cảnh báo:', error.code || 'EMAIL_ERROR'));
+  } catch (error) {
+    console.error('[EMAIL] Lỗi xử lý cảnh báo:', error.code || 'EMAIL_ERROR');
+  }
+
   // Đẩy dữ liệu thời gian thực lên mọi tab React đang mở
   io.emit('device:state', { state: currentState, receivedAt, isMock: IS_MOCK });
 }
@@ -131,6 +234,7 @@ if (prevState) {
 setInterval(() => {
   if (availability === 'online' && Date.now() - lastValidMs > 8000) {
     availability = 'stale';
+    alertMonitor.invalidate(DEVICE_ID);
     db.logEvent(DEVICE_ID, 'availability', 'stale');
     clearPendingCommand('CANCELLED', 'Mất dữ liệu mới (>8s)');
     emitAvailability();
@@ -196,16 +300,18 @@ if (IS_MOCK) {
 
   mqttClient.on('close', () => {
     brokerConnected = false;
+    alertMonitor.invalidate(DEVICE_ID);
     availability = 'broker_disconnected';
     clearPendingCommand('CANCELLED', 'Mất kết nối MQTT broker');
     emitAvailability();
   });
 
-  mqttClient.on('message', (topic, message) => {
+  mqttClient.on('message', (topic, message, packet) => {
     const raw = message.toString('utf8').trim();
     if (topic === TOPIC_STATUS) {
       if (raw === 'offline') {
         availability = 'offline';
+        alertMonitor.invalidate(DEVICE_ID);
         db.logEvent(DEVICE_ID, 'availability', 'offline');
         clearPendingCommand('CANCELLED', 'Thiết bị offline');
         emitAvailability();
@@ -218,7 +324,7 @@ if (IS_MOCK) {
 
     if (topic === TOPIC_STATE) {
       try {
-        handleIncomingState(JSON.parse(raw));
+        handleIncomingState(JSON.parse(raw), Boolean(packet?.retain));
       } catch (e) {
         console.warn('[STATE JSON ERROR]', e.message);
       }
@@ -275,7 +381,7 @@ app.post(`/api/devices/${DEVICE_ID}/commands`, (req, res) => {
   }, 5000);
 
   pendingCommand = { requestId, command, startedAt: new Date().toISOString(), prevReceivedAt, timer };
-  db.logCommand(requestId, DEVICE_ID, 'web', command, 'PENDING');
+  db.logCommand(requestId, DEVICE_ID, req.user.email, command, 'PENDING');
 
   if (IS_MOCK) {
     global.__applyMockCommand(command);
@@ -297,6 +403,11 @@ app.get(`/api/devices/${DEVICE_ID}/events`, (req, res) => {
 
 // Khi trình duyệt vừa mở kết nối Socket.IO -> gửi ngay trạng thái mới nhất
 io.on('connection', (socket) => {
+  const session = socket.data.session;
+  socket.join('session:' + session.tokenHash);
+  socket.join('user:' + session.user.id);
+  const expiryTimer = setTimeout(() => socket.disconnect(true), Math.max(0, session.expiresAt - Date.now()));
+  socket.on('disconnect', () => clearTimeout(expiryTimer));
   socket.emit('device:availability', { brokerConnected, availability, isMock: IS_MOCK });
   if (currentState) {
     socket.emit('device:state', { state: currentState, receivedAt, isMock: IS_MOCK });
@@ -304,5 +415,5 @@ io.on('connection', (socket) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Backend SmartHome chạy tại http://localhost:${PORT} (mode: ${DATA_SOURCE})`);
+  console.log(`Backend ClassMonitor V6 chạy tại http://localhost:${PORT} (mode: ${DATA_SOURCE})`);
 });
