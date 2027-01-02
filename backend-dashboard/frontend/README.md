@@ -1,16 +1,39 @@
-# React + Vite
+# ClassMonitor V6 — Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Giao diện React + Vite cho mô hình giám sát môi trường một phòng học.
 
-Currently, two official plugins are available:
+## Chức năng
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Đăng nhập; Admin quản lý tài khoản, Giáo viên theo dõi và điều khiển.
+- Cảm biến thời gian thực, trạng thái kết nối, biểu đồ, sự kiện và trung bình nhiệt độ/độ ẩm trên các mẫu hữu hạn từ tối đa 100 mẫu dữ liệu lịch sử.
+- PIR HC-SR501: trạng thái ổn định, hiện diện duy trì 180 giây, tiết kiệm điện và MANUAL có thời hạn 300 giây khi phòng trống.
+- Điều khiển AUTO/MANUAL, bật/tắt đèn và quạt; chỉ cho phép thao tác thích hợp khi dữ liệu trực tuyến và không chờ lệnh.
+- Trạng thái MQ135 và trạng thái cấu hình email trong quản lý tài khoản.
 
-## React Compiler
+Frontend dùng `http://<hostname-trang>:3001` cho REST và Socket.IO, thiết bị ESP32_01. Phiên đăng nhập được lưu bằng sessionStorage của tab; API và Socket.IO đều xác thực tại backend. Không lưu bí mật Wi-Fi, MQTT hoặc SMTP ở frontend.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Chạy trong môi trường phát triển
 
-## Expanding the ESLint configuration
+Khởi động đầy đủ theo [hướng dẫn vận hành](../../docs/van-hanh.md). Nếu backend/broker đã chạy, từ thư mục frontend:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```cmd
+npm ci
+npm run dev -- --host 0.0.0.0 --port 5173 --strictPort
+```
+
+- Laptop: http://localhost:5173
+- Điện thoại cùng LAN: dùng địa chỉ Network do Vite hiển thị.
+
+Các lệnh package có sẵn: `npm run build` và `npm run lint`. Không commit node_modules hoặc dist.
+
+## Thành phần chính
+
+| File | Vai trò |
+|---|---|
+| App.jsx | Đăng nhập, phiên, kết nối API/Socket.IO, biểu đồ và sự kiện |
+| DashboardUI.jsx / DashboardV6.css | Giao diện thẻ cảm biến và điều khiển |
+| PresencePanel.jsx / presence-view.mjs | Trạng thái PIR và đếm ngược |
+| dashboard-stats.mjs | Thống kê chỉ đọc trên history |
+| UserManagement.jsx | Cấp tài khoản, quyền, trạng thái truy cập và nhận email |
+
+Xem [README chính](../../README.md) và [giao thức](../../docs/protocol.md).
