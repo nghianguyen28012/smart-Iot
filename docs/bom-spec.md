@@ -19,6 +19,8 @@
 |Breadboard và dây|1 bộ|Liên kết mạch|
 |Điện trở chia áp MQ135|2|Đối chiếu cặp 10 kΩ với mạch thực|
 |Điện trở chia áp LDR|1|Bổ sung trị số sau khi kiểm tra|
+|PIR-HC501|1|Cảm biến có người|
+
 
 ## Hoạt động
 
